@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Express</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
+header{background:#ff5722;color:white;padding:18px;text-align:center}
+header h1{margin:0}
+nav{display:flex;justify-content:center;gap:12px;padding:12px;background:white;flex-wrap:wrap}
+button{background:#ff5722;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
+input{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:8px}
+.container{max-width:750px;margin:18px auto;padding:14px}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.food{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.small{color:#666;font-size:13px}
+.hidden{display:none}
+#message{padding:10px;color:#d84315}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍔 Food Express</h1>
+<p>Fresh Food, Fast Delivery!</p>
+</header>
+
+<nav>
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('account')">My Account</button>
+<button onclick="showSection('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+<div id="message"></div>
+
+<section id="home">
+<h2>Welcome to Food Express</h2>
+<p>Apna favourite food order karein!</p>
+<div id="userInfo" class="small">Please login to your account.</div>
+<h2>Restaurants</h2>
+<div id="restaurants">Loading restaurants...</div>
+<h2>Food Menu</h2>
+<div id="foods">Loading food...</div>
+</section>
+
+<section id="account" class="hidden">
+<div class="card">
+<h2>Login / Sign Up</h2>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Mobile Number">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signup()">Create Account</button>
+<button onclick="login()">Login</button>
+</div>
+<div class="card">
+<h3>My Profile</h3>
+<div id="profile">Please login first.</div>
+</div>
+</section>
+
+<section id="cart" class="hidden">
+<h2>My Cart 🛒</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button onclick="placeOrder()">Place Order</button>
+</section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://yxxkaiuwfnzdjonauxde.supabase.co";
+const SUPABASE_KEY = "sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser = null;
+let cart = [];
+
+function msg(t){
+ document.getElementById("message").innerText=t;
+}
+
+function showSection(id){
+ ["home","account","cart"].forEach(x=>
+ document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
+async function signup(){
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!name || !phone || !email || !password){
+  msg("Please fill all details.");
+  return;
+ }
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,phone:phone}}
+ });
+
+ if(error){msg(error.message);return;}
+
+ if(data.user){
+  await db.from("profiles").upsert({
+   id:data.user.id,
+   full_name:name,
+   phone:phone
+  });
+ }
+ msg("Account created! Email confirmation may be required.");
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg(error.message);return;}
+
+ currentUser=data.user;
+ await loadProfile();
+ msg("Login successful!");
+ showSection("home");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("userInfo").innerText="Please login.";
+ document.getElementById("profile").innerText="Please login first.";
+ msg("Logged out.");
+}
+
+async function loadProfile(){
+ if(!currentUser)return;
+
+ const {data}=await db.from("profiles")
+ .select("*").eq("id",currentUser.id).maybeSingle();
+
+ document.getElementById("userInfo").innerText=
+ "Welcome "+(data?.full_name || currentUser.email);
+
+ document.getElementById("profile").innerText=
+ "Name: "+(data?.full_name || "-")+
+ " | Mobile: "+(data?.phone || "-");
+}
+
+async function loadRestaurants(){
+ const box=document.getElementById("restaurants");
+ const {data,error}=await db.from("restaurants").select("*");
+
+ if(error){box.innerText="Restaurants load nahi hue: "+error.message;return;}
+ if(!data || !data.length){box.innerText="Abhi restaurants available nahi hain.";return;}
+
+ box.innerHTML=data.map(r=>`
+ <div class="card">
+ <h3>🏪 ${r.name || "Restaurant"}</h3>
+ <p>${r.description || r.address || ""}</p>
+ </div>`).join("");
+}
+
+async function loadFoods(){
+ const box=document.getElementById("foods");
+ const {data,error}=await db.from("food_items").select("*");
+
+ if(error){box.innerText="Food load nahi hua: "+error.message;return;}
+ if(!data || !data.length){box.innerText="Abhi food items available nahi hain.";return;}
+
+ box.innerHTML=data.map(f=>`
+ <div class="card food">
+ <div>
+ <b>${f.name || f.title || "Food item"}</b>
+ <p class="small">${f.description || ""}</p>
+ <b>₹${f.price || 0}</b>
+ </div>
+ <button onclick="addToCart('${f.id}')">Add +</button>
+ </div>`).join("");
+}
+
+async function addToCart(id){
+ const {data,error}=await db.from("food_items")
+ .select("*").eq("id",id).single();
+
+ if(error){msg(error.message);return;}
+ cart.push(data);
+ updateCart();
+ msg("Food added to cart!");
+}
+
+function updateCart(){
+ document.getElementById("cartCount").innerText=cart.length;
+ document.getElementById("total").innerText=
+ cart.reduce((sum,f)=>sum+Number(f.price || 0),0);
+
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map((f,i)=>`
+ <div class="card food">
+ <span>${f.name || f.title} - ₹${f.price}</span>
+ <button onclick="removeItem(${i})">Remove</button>
+ </div>`).join(""):"Your cart is empty.";
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
+function placeOrder(){
+ if(!currentUser){
+  msg("Please login before ordering.");
+  showSection("account");
+  return;
+ }
+ if(!cart.length){msg("Cart is empty.");return;}
+ msg("Cart ready! Order placement ko database ke exact columns ke saath next step mein connect karenge.");
+}
+
+db.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  currentUser=data.session.user;
+  await loadProfile();
+ }
+});
+
+loadRestaurants();
+loadFoods();
+</script>
+</body>
+</html>
