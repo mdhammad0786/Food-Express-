@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10251d">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff"><meta name="description" content="Discover nearby food favourites and order with Food Express."><title>Food Express | Food delivered with love</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Discover nearby food favourites and order with Food Express."><title>Food Express | Premium food delivery</title>
 <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#281b1b;--green:#e23744;--lime:#ffd166;--orange:#ff8b45;--cream:#fffaf1;--muted:#718078;--line:#f0e4df}
@@ -134,9 +134,81 @@ body{background:#f7f7f8;color:#24212a;font-family:Inter,ui-sans-serif,system-ui,
 .explore-menu-btn{margin-top:10px;width:100%;padding:9px 10px;border-radius:9px;background:#fff0f0;color:#d93442;font-size:11px;font-weight:900}.restaurant-photo .explore-label{position:absolute;right:9px;bottom:9px;background:#e23744;color:#fff;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:900;box-shadow:0 3px 10px #0002}
 @media(max-width:760px){.top{padding:10px 12px 13px}.brand{font-size:19px}.hero{grid-template-columns:1.1fr .8fr;min-height:178px;padding:19px 16px;border-radius:19px}.hero h1{font-size:31px}.hero-art .emoji{font-size:75px}.offers-strip{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:23px}.offers-strip>div{min-height:87px;padding:9px 7px;border-radius:15px}.offers-strip>div:before{font-size:24px!important}#restaurants{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.restaurant-photo{height:100px;font-size:58px}.premium-restaurant .restaurant-info{padding:10px}.restaurant-title-row h3{font-size:12px}.premium-restaurant .muted{font-size:9px;min-height:24px}.premium-restaurant .rest-meta{font-size:9px}#foods,#restaurantMenu{grid-template-columns:repeat(2,minmax(0,1fr))}.restaurant-detail-card{padding:15px;gap:12px}.detail-emoji{width:72px;height:72px;flex-basis:72px;font-size:44px}.restaurant-detail-card h1{font-size:22px}.detail-facts{font-size:10px;line-height:1.5}}
 @media(max-width:370px){.hero{grid-template-columns:1fr}.hero-art{display:none}.brand{font-size:17px}}
-.home-search{display:flex;align-items:center;gap:12px;margin:17px 0 0;padding:11px 14px;background:#fff;border:1px solid #f0dfe1;border-radius:18px;box-shadow:0 5px 16px #6c1b2610;color:#2a2730}.home-search>span:first-child{font-size:28px}.home-search input{border:0;outline:0;flex:1;min-width:0;font-size:14px;background:transparent}.search-location{font-size:12px;font-weight:800;color:#e23744;white-space:nowrap}.hero{margin-top:14px}.cuisine-section{margin-top:28px}.cuisine-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cuisine-grid button{background:linear-gradient(145deg,#fff,#fff0e8);border:1px solid #f2d9d7;border-radius:16px;padding:11px 5px;color:#25212a;font-size:12px;font-weight:800;box-shadow:0 5px 13px #351d210d}.cuisine-grid button span{display:block;font-size:32px;margin-bottom:5px}.promo-ribbon{display:flex;align-items:center;gap:10px;margin-top:22px;padding:18px 20px;border-radius:18px;color:#ffe5a4;background:linear-gradient(100deg,#19131b,#7c111f 65%,#e23744);box-shadow:0 8px 20px #3d101b25}.promo-ribbon b{font-size:18px}.promo-ribbon span{font-size:11px;color:#fff}.promo-ribbon strong{margin-left:auto;background:#ffd44f;color:#2b1d16;padding:10px 13px;border-radius:30px;font-size:12px;white-space:nowrap}@media(max-width:760px){.home-search{margin-top:12px;padding:9px 11px}.home-search input{font-size:12px}.search-location{font-size:10px}.cuisine-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cuisine-grid button{padding:8px 4px}.cuisine-grid button span{font-size:27px}.promo-ribbon{padding:13px;flex-wrap:wrap}.promo-ribbon b{font-size:15px}.promo-ribbon strong{font-size:10px;padding:8px 10px}}@media(max-width:760px){.topbar{gap:7px}.header-location:last-child{font-size:0;padding:8px 10px}.header-location:last-child:before{content:"👤";font-size:18px}}\n</style>
+.home-search{display:flex;align-items:center;gap:12px;margin:17px 0 0;padding:11px 14px;background:#fff;border:1px solid #f0dfe1;border-radius:18px;box-shadow:0 5px 16px #6c1b2610;color:#2a2730}.home-search>span:first-child{font-size:28px}.home-search input{border:0;outline:0;flex:1;min-width:0;font-size:14px;background:transparent}.search-location{font-size:12px;font-weight:800;color:#e23744;white-space:nowrap}.hero{margin-top:14px}.cuisine-section{margin-top:28px}.cuisine-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cuisine-grid button{background:linear-gradient(145deg,#fff,#fff0e8);border:1px solid #f2d9d7;border-radius:16px;padding:11px 5px;color:#25212a;font-size:12px;font-weight:800;box-shadow:0 5px 13px #351d210d}.cuisine-grid button span{display:block;font-size:32px;margin-bottom:5px}.promo-ribbon{display:flex;align-items:center;gap:10px;margin-top:22px;padding:18px 20px;border-radius:18px;color:#ffe5a4;background:linear-gradient(100deg,#19131b,#7c111f 65%,#e23744);box-shadow:0 8px 20px #3d101b25}.promo-ribbon b{font-size:18px}.promo-ribbon span{font-size:11px;color:#fff}.promo-ribbon strong{margin-left:auto;background:#ffd44f;color:#2b1d16;padding:10px 13px;border-radius:30px;font-size:12px;white-space:nowrap}@media(max-width:760px){.home-search{margin-top:12px;padding:9px 11px}.home-search input{font-size:12px}.search-location{font-size:10px}.cuisine-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cuisine-grid button{padding:8px 4px}.cuisine-grid button span{font-size:27px}.promo-ribbon{padding:13px;flex-wrap:wrap}.promo-ribbon b{font-size:15px}.promo-ribbon strong{font-size:10px;padding:8px 10px}}@media(max-width:760px){.topbar{gap:7px}.header-location:last-child{font-size:0;padding:8px 10px}.header-location:last-child:before{content:"👤";font-size:18px}}\n
+/* FOOD EXPRESS / premium, editorial restaurant design */
+:root{--green:#df2638;--ink:#201d22;--muted:#77737a;--line:#ece9e9;--cream:#f6f5f4}
+body{background:#f6f5f4;color:#201d22;font-family:Inter,Arial,sans-serif}
+.top{background:#fff;color:#201d22;box-shadow:0 2px 18px #201d2208;padding-bottom:14px}
+.brand{font-style:normal;letter-spacing:-1px}.brand:first-letter{color:inherit}
+.brand{font-size:24px;font-weight:900}.brand span{color:#df2638}
+.hero{background:linear-gradient(100deg,#211b20 0%,#4b2028 55%,#a92b39 100%);border:0;box-shadow:0 14px 30px #211b2026;border-radius:18px}
+.hero:before{display:none}.hero .eyebrow{background:transparent;color:#f4c66b;padding:0;transform:none;letter-spacing:1.5px}
+.hero h1{font-size:clamp(32px,5vw,54px);text-shadow:none;letter-spacing:-1.6px}
+.hero p{color:#f2e9e9}.hero-art{background:linear-gradient(90deg,#ffffff08,#ffffff10),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&auto=format&fit=crop&q=85') center/cover;border:5px solid #ffffff16;border-radius:15px;min-height:185px}
+.hero-art .emoji{display:none}
+.offers-strip>div{background:#fff;border:1px solid #ebe7e7;box-shadow:0 4px 14px #211b2008;border-radius:12px;text-align:left;align-items:flex-start;padding:16px}
+.offers-strip>div:before{display:none!important}.offers-strip b{color:#282329}.offers-strip span{color:#777}
+.section-head h2{font-size:23px;letter-spacing:-.6px}
+#restaurants{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.premium-restaurant{border:1px solid #ece8e8;border-radius:13px;box-shadow:0 5px 18px #201d220a}
+.premium-restaurant:hover{transform:translateY(-3px);box-shadow:0 12px 24px #201d2218}
+.restaurant-photo{height:155px;background:#eee}.restaurant-photo .photo-fallback{display:none!important}
+.restaurant-photo .explore-label{background:#201d22;border-radius:5px}
+.premium-restaurant .restaurant-info{padding:14px}
+.restaurant-title-row h3{font-size:14px}.premium-restaurant .muted{font-size:11px;min-height:24px}
+.explore-menu-btn{background:#fff;color:#df2638;border:1px solid #f0d2d5;border-radius:7px}
+.food-card{border:1px solid #ece8e8;border-radius:13px;box-shadow:0 5px 18px #201d220a}
+.food-visual{height:160px;background:#eee}.food-visual .photo-fallback{display:none!important}
+.food-body{padding:14px}.food-body h3{font-size:15px}
+.pill{background:#f7eeee;color:#c62939}
+.add{background:#fff;color:#d92739;border:1px solid #d92739;border-radius:7px;box-shadow:none}
+.primary{background:#df2638;box-shadow:none;border-radius:8px}
+.secondary{background:#f8eeee;color:#c92a39;border:1px solid #f0d6d8;border-radius:8px}
+.restaurant-detail-card{background:#292329;border-radius:14px;box-shadow:none}
+.detail-emoji{border-radius:12px;overflow:hidden}
+.cuisine-grid button{background:#fff;border:1px solid #ece8e8;box-shadow:none;border-radius:10px}
+.cuisine-grid button span{display:none}
+.promo-ribbon{border-radius:12px;box-shadow:none}
+.bottom-nav{box-shadow:0 -4px 18px #201d220c}
+@media(max-width:760px){#restaurants{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.restaurant-photo{height:112px}.food-visual{height:125px}.offers-strip>div{padding:12px}.hero-art{min-height:120px}}
+/* Login-first experience */
+.login-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 10%,#b22b3b 0,transparent 34%),linear-gradient(135deg,#1e1b21,#39222a 62%,#7b202f);overflow:auto}
+.login-gate.hidden{display:none!important}
+.login-card{width:min(440px,100%);background:#fff;border-radius:18px;padding:27px;box-shadow:0 24px 70px #0005}
+.login-brand{font-size:24px;font-weight:950;letter-spacing:-1px;color:#211e23}.login-brand span{color:#df2638}
+.login-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#d52b3d;margin-top:22px}
+.login-card h1{font-size:29px;letter-spacing:-1px;margin:7px 0 5px;color:#242027}
+.login-card p{font-size:13px;line-height:1.55;color:#77737a;margin:0 0 17px}
+.login-card label{display:block;font-size:12px;font-weight:800;color:#403a42;margin:10px 0 5px}
+.login-card input{width:100%;padding:13px 14px;border:1px solid #e6e1e3;border-radius:9px;background:#fbfafb;outline:none}
+.login-card input:focus{border-color:#df2638;box-shadow:0 0 0 3px #df26381a}
+.login-actions{display:grid;gap:9px;margin-top:16px}
+.login-actions button{width:100%;padding:13px;border-radius:9px;font-weight:850}
+.login-main{background:#df2638;color:#fff}.login-alt{background:#f7eeee;color:#c52b3b}
+.login-switch{border:0;background:transparent;color:#cf2b3b;font-size:12px;font-weight:800;padding:13px 0 0}
+.login-error{font-size:12px;color:#c32436;background:#fff0f1;border-radius:8px;padding:10px;margin-top:12px;display:none}
+.login-note{font-size:10px!important;color:#999!important;margin:14px 0 0!important}
+@media(max-width:420px){.login-card{padding:22px}.login-card h1{font-size:25px}}
+
+</style>
 </head>
 <body>
+<div id="loginGate" class="login-gate">
+ <div class="login-card">
+  <div class="login-brand">FOOD <span>EXPRESS</span></div>
+  <div class="login-kicker">GOOD FOOD. GREAT MOMENTS.</div>
+  <h1 id="gateTitle">Welcome back</h1>
+  <p id="gateSubtitle">Sign in to explore restaurants, build your cart and place your order.</p>
+  <div id="gateNameWrap" class="hidden"><label for="gateName">Full name</label><input id="gateName" autocomplete="name" placeholder="Enter your full name"></div>
+  <div id="gatePhoneWrap" class="hidden"><label for="gatePhone">Mobile number</label><input id="gatePhone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
+  <label for="gateEmail">Email address</label><input id="gateEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="gatePassword">Password</label><input id="gatePassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+  <div class="login-actions"><button id="gateSubmit" class="login-main" onclick="gateSubmit()">Sign in</button><button id="gateCreate" class="login-alt" onclick="setGateMode('signup')">Create new account</button></div>
+  <button id="gateSwitch" class="login-switch hidden" onclick="setGateMode('login')">Already have an account? Sign in</button>
+  <div id="gateError" class="login-error" role="status"></div>
+  <p class="login-note">Food Express preview · Demo menus and local demo orders. No payment is collected.</p>
+ </div>
+</div>
 <header class="top">
  <div class="topbar"><button class="menu-trigger" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="brand">🛵 Food <span>Express</span></div><button class="header-location" onclick="msg('Location selection will be connected in the live version.')">📍 Delhi⌄</button><button class="header-location" onclick="showSection('account')">👤 My Profile</button><button id="installAppBtn" class="header-location hidden" onclick="installApp()">⬇ Install</button></div>
  <div class="home-search"><span>⌕</span><input id="homeSearch" placeholder="Search for restaurants, food..." oninput="syncHomeSearch(this.value)"><span class="search-location">📍 Delhi</span></div><div class="hero"><div><div class="eyebrow">🔥 BIG SAVINGS! 🔥</div><h1>UP TO<br><span style="color:#ffe1a8">60% OFF</span></h1><p>Delicious food delivered fast. Discover today’s best deals.</p><button class="primary" onclick="document.getElementById('menuTitle').scrollIntoView({behavior:'smooth'})">Order Now&nbsp; →</button></div>
@@ -288,6 +360,93 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",drawRestaurants);else drawRestaurants();
  setTimeout(drawRestaurants,900);
+})();
+</script>
+
+<script>
+(function(){
+ let gateMode="login", authReady=false;
+ const $=id=>document.getElementById(id);
+ function gateMessage(t){const e=$("gateError");e.textContent=t;e.style.display="block";}
+ function clearGateMessage(){const e=$("gateError");e.textContent="";e.style.display="none";}
+ window.setGateMode=function(mode){
+  gateMode=mode;clearGateMessage();
+  $("gateTitle").textContent=mode==="signup"?"Create your account":"Welcome back";
+  $("gateSubtitle").textContent=mode==="signup"?"A few details and you’re ready to order.":"Sign in to explore restaurants, build your cart and place your order.";
+  $("gateNameWrap").classList.toggle("hidden",mode!=="signup");
+  $("gatePhoneWrap").classList.toggle("hidden",mode!=="signup");
+  $("gateSubmit").textContent=mode==="signup"?"Create account":"Sign in";
+  $("gateCreate").classList.toggle("hidden",mode==="signup");
+  $("gateSwitch").classList.toggle("hidden",mode!=="signup");
+  $("gatePassword").autocomplete=mode==="signup"?"new-password":"current-password";
+ };
+ function waitForSupabase(){return new Promise(resolve=>{let n=0;const timer=setInterval(()=>{if(window.supabase?.createClient){clearInterval(timer);resolve(true);}else if(++n>=100){clearInterval(timer);resolve(false);}},100);});}
+ async function ensureAuthClient(){
+  const loaded=await waitForSupabase();
+  if(!loaded)throw new Error("Login service could not load. Please check your internet connection and tap Sign in again.");
+  const db=getDb();
+  if(!db?.auth?.signInWithPassword)throw new Error("Login service is unavailable. Please reload the app.");
+  return db;
+ }
+ function enterApp(){
+  authReady=true;$("loginGate").classList.add("hidden");
+  document.body.classList.remove("auth-locked");
+  if(typeof refreshProfileView==="function")refreshProfileView();
+ }
+ window.gateSubmit=async function(){
+  clearGateMessage();const btn=$("gateSubmit");btn.disabled=true;btn.textContent="Please wait…";
+  try{
+   const db=await ensureAuthClient(),email=$("gateEmail").value.trim(),password=$("gatePassword").value;
+   if(!email||!password)throw new Error("Please enter your email address and password.");
+   if(gateMode==="signup"){
+    const name=$("gateName").value.trim(),phone=$("gatePhone").value.trim();
+    if(!name||!phone)throw new Error("Please enter your name and mobile number.");
+    if(!/^[0-9+() -]{10,15}$/.test(phone))throw new Error("Please enter a valid mobile number.");
+    if(password.length<6)throw new Error("Password must be at least 6 characters.");
+    const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
+    if(error)throw error;
+    if(data.session){currentUser=data.user;enterApp();msg("Account created. Welcome to Food Express!");}
+    else gateMessage("Account created. Please verify your email, then return here and sign in.");
+   }else{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    currentUser=data.user;enterApp();
+    try{await loadProfile();}catch(e){}
+    msg("Login successful. Welcome to Food Express!");
+   }
+  }catch(e){gateMessage(e?.message||"Unable to sign in. Please try again.");}
+  finally{btn.disabled=false;btn.textContent=gateMode==="signup"?"Create account":"Sign in";}
+ };
+ async function initGate(){
+  $("loginGate").classList.remove("hidden");document.body.classList.add("auth-locked");
+  try{
+   const db=await ensureAuthClient();const {data,error}=await db.auth.getSession();
+   if(error)throw error;
+   if(data?.session){currentUser=data.session.user;enterApp();try{await loadProfile();}catch(e){}}
+  }catch(e){gateMessage(e?.message||"Please sign in to continue.");}
+ }
+ window.addEventListener("load",initGate);
+ // Make authentication mandatory for cart, checkout and order placement.
+ const originalShowCheckout=window.showCheckout;
+ window.showCheckout=function(){if(!currentUser){$("loginGate").classList.remove("hidden");gateMessage("Please sign in before checkout.");return;}return originalShowCheckout();};
+ const originalPlaceOrder=window.placeOrder;
+ window.placeOrder=async function(){if(!currentUser){$("loginGate").classList.remove("hidden");gateMessage("Please sign in before placing an order.");return;}return originalPlaceOrder();};
+ // Use real dish photography instead of emoji placeholders in the food feed.
+ window.renderFoods=function(){
+  const q=($("search")?.value||"").toLowerCase();
+  const list=(window.foods||[]).filter(f=>String(f.name||f.title||"").toLowerCase().includes(q));
+  $("foods").innerHTML=list.length?list.map(f=>'<article class="food-card"><div class="food-visual"><img src="'+foodPhoto(f.name||f.title)+'" alt="'+escapeHTML(f.name||f.title)+'" loading="lazy" onerror="this.style.display=\'none\'"></div><div class="food-body"><span class="pill">POPULAR PICK</span><h3>'+escapeHTML(f.name||f.title||"Food item")+'</h3><div class="muted">'+escapeHTML(f.description||"Freshly prepared favourite")+'</div><div class="food-bottom"><span class="price">₹'+Number(f.price||0)+'</span><button class="add" onclick="addToCart(\''+escapeHTML(String(f.id))+'\')">ADD +</button></div></div></article>').join(""):'<div class="empty">No food matched your search.</div>';
+ };
+ // Replace emoji fallback with a photo-led, clean menu layout.
+ const originalOpenRestaurant=window.openRestaurant;
+ window.openRestaurant=function(name){
+  originalOpenRestaurant(name);
+  document.querySelectorAll("#restaurantMenu .food-visual").forEach(el=>{
+   const img=el.querySelector("img");if(img)img.style.display="block";
+   const fallback=el.querySelector(".photo-fallback");if(fallback)fallback.style.display="none";
+  });
+  const heroImg=document.querySelector("#restaurantHero .detail-emoji img");if(heroImg)heroImg.style.borderRadius="12px";
+ };
 })();
 </script>
 </body>
