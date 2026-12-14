@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10251d">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Food Express | Order Happiness</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Discover nearby food favourites and order with Food Express."><title>Food Express | Food delivered with love</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#14251e;--green:#173c2d;--lime:#c8f169;--orange:#ff8b45;--cream:#fffaf1;--muted:#718078;--line:#e9eee7}
@@ -25,21 +25,107 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}.top{backgroun
 .wrap{padding-bottom:110px}.drawer-shade{position:fixed;inset:0;background:#06170f80;z-index:50;opacity:0;visibility:hidden;transition:.25s}.drawer-shade.show{opacity:1;visibility:visible}.side-drawer{position:fixed;z-index:51;left:0;top:0;bottom:0;width:min(330px,86vw);background:#fff;transform:translateX(-105%);transition:transform .28s ease;box-shadow:15px 0 45px #0002;display:flex;flex-direction:column}.side-drawer.open{transform:translateX(0)}.drawer-head{position:relative;background:linear-gradient(145deg,#10251d,#24543b);color:white;padding:28px 22px 22px;border-radius:0 0 24px 0}.drawer-close{position:absolute;right:16px;top:14px;background:#ffffff20;color:#fff;border-radius:10px;padding:8px 11px}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#d6f28b;color:#173c2d;font-size:24px;font-weight:900;border:3px solid #ffffff55}.drawer-head h2{margin:12px 0 4px}.drawer-head p{font-size:12px;color:#d3e0d7;margin:0 0 12px}.drawer-profile-btn{background:#ffffff20;color:white;border:1px solid #ffffff40;border-radius:10px;padding:9px 12px;font-weight:700}.drawer-links{padding:15px 12px}.drawer-links button{display:flex;align-items:center;gap:13px;width:100%;padding:14px 13px;background:transparent;color:#26372e;text-align:left;border-radius:12px;font-weight:700}.drawer-links button:hover{background:#eff7e8}.drawer-links span{font-size:14px}.drawer-foot{margin-top:auto;padding:18px 22px;border-top:1px solid var(--line);font-weight:900;color:var(--green)}.drawer-foot span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:3px}.profile-hero{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:15px}.profile-hero h2{margin:0 0 4px}.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}.profile-details div{background:#f6f8f3;border-radius:13px;padding:12px;min-width:0}.profile-details small{display:block;font-size:9px;letter-spacing:1px;color:#718078;margin-bottom:6px}.profile-details b{display:block;font-size:13px;overflow-wrap:anywhere}
 @media(min-width:761px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(600px,90vw);border:1px solid var(--line);border-radius:18px 18px 0 0}.wrap{padding-bottom:120px}}
 @media(max-width:760px){.topbar{flex-wrap:wrap}.header-location{margin-left:auto}.hero{padding-top:25px}}
+
+/* FOOD EXPRESS - premium food delivery refresh */
+:root{--ink:#24212a;--green:#e23744;--lime:#ffb8bd;--orange:#ff7a45;--cream:#f7f7f8;--muted:#777780;--line:#eeeeF1}
+body{background:#f7f7f8;color:#24212a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.top{background:#fff;color:#24212a;padding:15px max(16px,calc((100% - 1120px)/2)) 18px;box-shadow:0 2px 14px #25212a0a}
+.topbar{min-height:48px;gap:12px}.brand{font-size:23px;color:#29252c;letter-spacing:-1px}.brand span{color:#e23744}
+.menu-trigger{background:#fff;color:#302b33;border:1px solid #ece9ec;border-radius:13px;box-shadow:0 3px 12px #00000008}
+.header-location{background:#fff;color:#343039;border:1px solid #eee;border-radius:12px;font-weight:750}
+.hero{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px;padding:28px 30px;border-radius:25px;background:linear-gradient(115deg,#e23744 0%,#f05b61 58%,#ff927d 100%);box-shadow:0 14px 30px #e2374426}
+.hero:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;right:5%;top:-100px;background:#ffffff18}
+.eyebrow{color:#fff;font-size:11px;letter-spacing:1.8px}
+.hero h1{font-size:clamp(31px,5vw,52px);letter-spacing:-1.8px;margin:9px 0;color:#fff}
+.hero h1 span{color:#ffe1a8!important}
+.hero p{color:#fff1f0;max-width:450px;font-size:14px}
+.hero-art{min-height:175px;border:1px solid #ffffff40;border-radius:22px;background:linear-gradient(145deg,#ffffff35,#ffffff10);box-shadow:inset 0 1px #ffffff60,0 15px 35px #8c17252b;transform:none}
+.hero-art .emoji{font-size:clamp(65px,9vw,100px);filter:drop-shadow(0 12px 10px #7c172b40)}
+.primary{background:#e23744;color:#fff;border-radius:11px;box-shadow:0 4px 0 #b82330;font-weight:800}
+.hero .primary{background:#fff;color:#d52f3d;box-shadow:0 4px 0 #b92835}
+.wrap{max-width:1120px;padding:22px 18px 110px}
+.notice{background:#fff4e9;color:#98501e;border:1px solid #ffe0c2;border-radius:12px}
+.section-head{margin:27px 0 13px;align-items:center}
+.section-head h2{font-size:22px;letter-spacing:-.6px;color:#26222a}
+.muted{color:#85818a}
+.search{max-width:360px;border:1px solid #e8e6e9;border-radius:12px;padding:13px 15px;box-shadow:0 3px 12px #00000005}
+.grid{gap:14px}
+.restaurant{border:1px solid #efedf0;border-radius:16px;padding:13px;background:#fff;box-shadow:0 5px 18px #25212a08;transition:.18s}
+.restaurant:hover{transform:translateY(-2px);box-shadow:0 10px 22px #25212a12}
+.rest-icon{width:58px;height:58px;border-radius:14px;background:#fff0f0;color:#e23744}
+.restaurant h3{font-size:14px;color:#29252c}
+.food-card{border:1px solid #efedf0;border-radius:17px;background:#fff;box-shadow:0 5px 18px #25212a0a}
+.food-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #25212a12}
+.food-visual{height:150px;background:linear-gradient(145deg,#fff4ed,#ffe9e5);font-size:76px}
+.food-body{padding:14px}
+.food-body h3{font-size:15px;color:#29252c;margin:9px 0 5px}
+.pill{background:#fff0f0;color:#d93442}
+.food-bottom{margin-top:14px}
+.price{font-size:18px;color:#29252c}
+.add{background:#fff;color:#e23744;border:1px solid #e23744;border-radius:9px;padding:8px 14px;box-shadow:none;font-weight:850}
+.add:active{transform:scale(.96);box-shadow:none}
+.panel{border:1px solid #efedf0;border-radius:17px;box-shadow:0 5px 18px #25212a08}
+.field{border:1px solid #e7e4e8;border-radius:11px}
+.field:focus{border-color:#e23744;box-shadow:0 0 0 3px #e237441a}
+.secondary{background:#fff0f0;color:#d93442;border:1px solid #ffd5d8;border-radius:10px}
+.qty button{background:#fff0f0;color:#d93442}
+.remove{background:#fff0ed;color:#c44c36}
+.total{color:#24212a}
+.message{background:#29252c;border-radius:12px}
+.order-ok{background:#fff5f3;border:1px solid #ffd9d6;border-radius:14px}
+.bottom-nav{background:#fff;border-top:1px solid #eee;box-shadow:0 -5px 22px #0000000b;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}
+.bottom-item{color:#85818a;font-size:10px}
+.bottom-item span{font-size:21px}
+.bottom-item.active{color:#e23744;background:#fff0f0}
+.cart-tab b{background:#e23744}
+.side-drawer{background:#fff}
+.drawer-head{background:linear-gradient(145deg,#e23744,#f36b70);border-radius:0 0 22px 0}
+.avatar{background:#ffe0df;color:#c82f3c}
+.drawer-links button{border-radius:11px}
+.drawer-links button:hover{background:#fff0f0;color:#d93442}
+.drawer-foot{color:#e23744}
+.profile-details div{background:#f8f7f8}
+@media(max-width:760px){
+ .top{padding:12px 14px 14px}
+ .topbar{align-items:center;flex-wrap:nowrap}
+ .brand{font-size:19px}
+ .header-location{font-size:11px;padding:9px 10px;white-space:nowrap}
+ .hero{grid-template-columns:1fr .72fr;padding:21px 18px;margin-top:13px;border-radius:20px;gap:8px}
+ .hero h1{font-size:clamp(27px,7vw,39px);letter-spacing:-1.2px}
+ .hero p{font-size:12px;line-height:1.45}
+ .hero-art{min-height:120px;border-radius:17px}
+ .hero-art .emoji{font-size:58px}
+ .hero .primary{padding:10px 12px;font-size:12px}
+ .wrap{padding:18px 13px 110px}
+ .section-head h2{font-size:19px}
+ .restaurant{padding:10px;gap:9px}
+ .rest-icon{width:46px;height:46px;font-size:25px}
+ .restaurant h3{font-size:12px}
+ .restaurant .muted{font-size:10px}
+ .food-visual{height:115px;font-size:57px}
+ .food-body{padding:10px}
+ .food-body h3{font-size:13px}
+ .food-body .muted{font-size:11px;line-height:1.35;min-height:29px}
+ .price{font-size:15px}
+ .add{font-size:12px;padding:7px 10px}
+}
+@media(max-width:370px){.hero{grid-template-columns:1fr}.hero-art{display:none}.header-location{font-size:10px}}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="topbar"><button class="menu-trigger" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="brand">🍴 FOOD <span>EXPRESS</span></div><button class="header-location" onclick="openDrawer()">📍 Delivery details <span>⌄</span></button></div>
- <div class="hero"><div><div class="eyebrow">Good food. Good mood.</div><h1>Your cravings,<br><span style="color:var(--lime)">delivered.</span></h1><p>Discover delicious bites from your neighbourhood. Pick your favourites and enjoy every moment.</p><button class="primary" onclick="document.getElementById('menuTitle').scrollIntoView({behavior:'smooth'})">Explore menu ↓</button></div>
+ <div class="hero"><div><div class="eyebrow">YOUR CITY. YOUR FAVOURITES.</div><h1>Good food.<br><span style="color:var(--lime)">Great mood.</span></h1><p>Discover the best bites around you. Fresh picks, tasty deals and easy ordering—all in one place.</p><button class="primary" onclick="document.getElementById('menuTitle').scrollIntoView({behavior:'smooth'})">Explore restaurants&nbsp; →</button></div>
  <div class="hero-art"><div class="emoji">🍔🍟</div></div></div>
 </header>
 <main class="wrap">
  <div id="message" class="message" role="status"></div>
  <div class="notice">DEMO PREVIEW · Sample restaurants and menu items are shown when your database has no entries. Demo orders are saved on this device only; no payment is collected.</div>
  <section id="home">
-  <div class="section-head"><div><div class="eyebrow" style="color:#6a8b45">Discover</div><h2>Popular restaurants</h2></div></div>
+  <div class="section-head"><div><div class="eyebrow" style="color:#e23744">WHAT ARE YOU CRAVING?</div><h2>Popular restaurants near you</h2></div></div>
   <div id="restaurants" class="grid"><div class="muted">Loading restaurants…</div></div>
-  <div class="section-head"><div><div class="eyebrow" style="color:#6a8b45">Made fresh</div><h2 id="menuTitle">Choose your favourites</h2></div><input id="search" class="search" placeholder="Search food…" oninput="renderFoods()"></div>
+  <div class="section-head"><div><div class="eyebrow" style="color:#e23744">MADE FRESH, JUST FOR YOU</div><h2 id="menuTitle">Best picks for you</h2></div><input id="search" class="search" placeholder="⌕  Search dishes and restaurants…" oninput="renderFoods()"></div>
   <div id="foods" class="grid"></div>
  </section>
  <section id="account" class="hidden">
