@@ -1,239 +1,91 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Express</title>
+<meta name="theme-color" content="#10251d">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Food Express | Order Happiness</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
-header{background:#ff5722;color:white;padding:18px;text-align:center}
-header h1{margin:0}
-nav{display:flex;justify-content:center;gap:12px;padding:12px;background:white;flex-wrap:wrap}
-button{background:#ff5722;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
-input{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:8px}
-.container{max-width:750px;margin:18px auto;padding:14px}
-.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.food{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small{color:#666;font-size:13px}
-.hidden{display:none}
-#message{padding:10px;color:#d84315}
+:root{--ink:#14251e;--green:#173c2d;--lime:#c8f169;--orange:#ff8b45;--cream:#fffaf1;--muted:#718078;--line:#e9eee7}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}.top{background:radial-gradient(circle at 85% 5%,#38694b 0,transparent 35%),linear-gradient(130deg,#10251d,#1b4934);color:white;padding:18px max(18px,calc((100% - 1120px)/2)) 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:21px;letter-spacing:-.7px}.brand span{color:var(--lime)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:#ffffff18;color:#fff;padding:9px 13px;border-radius:999px;font-size:13px}.nav button.active,.nav button:hover{background:var(--lime);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;padding:42px 0 10px}.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-2.5px;margin:12px 0}.hero p{color:#d4e2d8;max-width:470px;line-height:1.6}.hero-art{min-height:210px;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:grid;place-items:center;box-shadow:inset 0 1px #ffffff30,0 22px 50px #0003;transform:perspective(700px) rotateY(-7deg)}.hero-art .emoji{font-size:108px;filter:drop-shadow(0 20px 14px #0005)}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 70px}.notice{background:#fff2d9;color:#80521d;border:1px solid #f3d7a6;padding:11px 14px;border-radius:14px;font-size:12px;margin-bottom:18px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.8px}.muted{color:var(--muted);font-size:13px}.search{max-width:310px;width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.restaurant,.food-card,.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px #1c35200a}.restaurant{padding:16px;display:flex;align-items:center;gap:13px}.rest-icon{width:54px;height:54px;border-radius:16px;background:#f0f7e6;display:grid;place-items:center;font-size:29px}.restaurant h3{margin:0 0 5px;font-size:15px}.food-card{overflow:hidden;transition:.2s;box-shadow:0 9px 22px #173c2d0b}.food-card:hover{transform:translateY(-4px);box-shadow:0 16px 28px #173c2d18}.food-visual{height:140px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0d9,#f6f5e9);font-size:72px}.food-body{padding:15px}.food-body h3{margin:0 0 5px;font-size:16px}.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.price{font-weight:900;font-size:18px}.add,.primary{background:var(--green);color:white;padding:10px 15px;border-radius:12px;font-weight:750;box-shadow:0 5px 0 #0c2419}.add:active,.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #0c2419}.pill{font-size:11px;background:#edf6e6;color:#426b34;padding:5px 8px;border-radius:99px;font-weight:750}
+.hidden{display:none!important}.panel{padding:18px;margin:12px 0}.panel h2,.panel h3{margin-top:0}.field{width:100%;padding:12px 13px;margin:6px 0 12px;border:1px solid #dce5dc;border-radius:12px;background:#fff;outline:none}.field:focus{border-color:#6c9a68;box-shadow:0 0 0 3px #c8f16955}.rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:9px}.qty button,.remove{background:#edf4e9;color:#254c34;border-radius:9px;padding:6px 10px;font-weight:800}.remove{background:#fff0ec;color:#a6402c}.total{font-size:22px;font-weight:900}.primary{padding:13px 18px}.secondary{background:#edf3ec;color:var(--green);padding:11px 14px;border-radius:12px;font-weight:750}.actions{display:flex;gap:9px;flex-wrap:wrap}.message{position:sticky;top:8px;z-index:5;padding:11px 14px;background:#173c2d;color:white;border-radius:12px;margin-bottom:14px;display:none}.message.show{display:block}.empty{text-align:center;padding:30px;color:var(--muted)}.order-ok{background:#eff8e8;border:1px solid #d5e9c7;border-radius:16px;padding:16px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{min-height:150px}.hero-art .emoji{font-size:78px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}.food-visual{height:110px;font-size:55px}.food-body{padding:11px}.food-body h3{font-size:14px}.add{padding:8px 10px}.hero h1{letter-spacing:-1.5px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🍔 Food Express</h1>
-<p>Fresh Food, Fast Delivery!</p>
-</header>
-
-<nav>
-<button onclick="showSection('home')">Home</button>
-<button onclick="showSection('account')">My Account</button>
-<button onclick="showSection('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
-<button onclick="logout()">Logout</button>
-</nav>
-
-<div class="container">
-<div id="message"></div>
-
-<section id="home">
-<h2>Welcome to Food Express</h2>
-<p>Apna favourite food order karein!</p>
-<div id="userInfo" class="small">Please login to your account.</div>
-<h2>Restaurants</h2>
-<div id="restaurants">Loading restaurants...</div>
-<h2>Food Menu</h2>
-<div id="foods">Loading food...</div>
-</section>
-
-<section id="account" class="hidden">
-<div class="card">
-<h2>Login / Sign Up</h2>
-<input id="name" placeholder="Full Name">
-<input id="phone" placeholder="Mobile Number">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-<button onclick="signup()">Create Account</button>
-<button onclick="login()">Login</button>
-</div>
-<div class="card">
-<h3>My Profile</h3>
-<div id="profile">Please login first.</div>
-</div>
-</section>
-
-<section id="cart" class="hidden">
-<h2>My Cart 🛒</h2>
-<div id="cartItems">Your cart is empty.</div>
-<h3>Total: ₹<span id="total">0</span></h3>
-<button onclick="placeOrder()">Place Order</button>
-</section>
-</div>
-
-<script>
-const SUPABASE_URL = "https://yxxkaiuwfnzdjonauxde.supabase.co";
-const SUPABASE_KEY = "sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm";
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser = null;
-let cart = [];
-
-function msg(t){
- document.getElementById("message").innerText=t;
-}
-
-function showSection(id){
- ["home","account","cart"].forEach(x=>
- document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-
-async function signup(){
- const name=document.getElementById("name").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!name || !phone || !email || !password){
-  msg("Please fill all details.");
-  return;
- }
-
- const {data,error}=await db.auth.signUp({
-  email,password,
-  options:{data:{full_name:name,phone:phone}}
- });
-
- if(error){msg(error.message);return;}
-
- if(data.user){
-  await db.from("profiles").upsert({
-   id:data.user.id,
-   full_name:name,
-   phone:phone
-  });
- }
- msg("Account created! Email confirmation may be required.");
-}
-
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg(error.message);return;}
-
- currentUser=data.user;
- await loadProfile();
- msg("Login successful!");
- showSection("home");
-}
-
-async function logout(){
- await db.auth.signOut();
- currentUser=null;
- document.getElementById("userInfo").innerText="Please login.";
- document.getElementById("profile").innerText="Please login first.";
- msg("Logged out.");
-}
-
-async function loadProfile(){
- if(!currentUser)return;
-
- const {data}=await db.from("profiles")
- .select("*").eq("id",currentUser.id).maybeSingle();
-
- document.getElementById("userInfo").innerText=
- "Welcome "+(data?.full_name || currentUser.email);
-
- document.getElementById("profile").innerText=
- "Name: "+(data?.full_name || "-")+
- " | Mobile: "+(data?.phone || "-");
-}
-
-async function loadRestaurants(){
- const box=document.getElementById("restaurants");
- const {data,error}=await db.from("restaurants").select("*");
-
- if(error){box.innerText="Restaurants load nahi hue: "+error.message;return;}
- if(!data || !data.length){box.innerText="Abhi restaurants available nahi hain.";return;}
-
- box.innerHTML=data.map(r=>`
- <div class="card">
- <h3>🏪 ${r.name || "Restaurant"}</h3>
- <p>${r.description || r.address || ""}</p>
- </div>`).join("");
-}
-
-async function loadFoods(){
- const box=document.getElementById("foods");
- const {data,error}=await db.from("food_items").select("*");
-
- if(error){box.innerText="Food load nahi hua: "+error.message;return;}
- if(!data || !data.length){box.innerText="Abhi food items available nahi hain.";return;}
-
- box.innerHTML=data.map(f=>`
- <div class="card food">
- <div>
- <b>${f.name || f.title || "Food item"}</b>
- <p class="small">${f.description || ""}</p>
- <b>₹${f.price || 0}</b>
+<header class="top">
+ <div class="topbar"><div class="brand">🍴 FOOD <span>EXPRESS</span></div>
+  <nav class="nav">
+   <button class="active" onclick="showSection('home',this)">Home</button>
+   <button onclick="showSection('account',this)">Account</button>
+   <button onclick="showSection('cart',this)">🛒 Cart <b id="cartCount">0</b></button>
+   <button onclick="showSection('orders',this)">My Orders</button>
+  </nav>
  </div>
- <button onclick="addToCart('${f.id}')">Add +</button>
- </div>`).join("");
-}
-
-async function addToCart(id){
- const {data,error}=await db.from("food_items")
- .select("*").eq("id",id).single();
-
- if(error){msg(error.message);return;}
- cart.push(data);
- updateCart();
- msg("Food added to cart!");
-}
-
-function updateCart(){
- document.getElementById("cartCount").innerText=cart.length;
- document.getElementById("total").innerText=
- cart.reduce((sum,f)=>sum+Number(f.price || 0),0);
-
- document.getElementById("cartItems").innerHTML=cart.length?
- cart.map((f,i)=>`
- <div class="card food">
- <span>${f.name || f.title} - ₹${f.price}</span>
- <button onclick="removeItem(${i})">Remove</button>
- </div>`).join(""):"Your cart is empty.";
-}
-
-function removeItem(i){
- cart.splice(i,1);
- updateCart();
-}
-
-function placeOrder(){
- if(!currentUser){
-  msg("Please login before ordering.");
-  showSection("account");
-  return;
- }
- if(!cart.length){msg("Cart is empty.");return;}
- msg("Cart ready! Order placement ko database ke exact columns ke saath next step mein connect karenge.");
-}
-
-db.auth.getSession().then(async ({data})=>{
- if(data.session){
-  currentUser=data.session.user;
-  await loadProfile();
- }
-});
-
-loadRestaurants();
-loadFoods();
+ <div class="hero"><div><div class="eyebrow">Good food. Good mood.</div><h1>Your cravings,<br><span style="color:var(--lime)">delivered.</span></h1><p>Discover delicious bites from your neighbourhood. Pick your favourites and enjoy every moment.</p><button class="primary" onclick="document.getElementById('menuTitle').scrollIntoView({behavior:'smooth'})">Explore menu ↓</button></div>
+ <div class="hero-art"><div class="emoji">🍔🍟</div></div></div>
+</header>
+<main class="wrap">
+ <div id="message" class="message" role="status"></div>
+ <div class="notice">DEMO PREVIEW · Sample restaurants and menu items are shown when your database has no entries. Demo orders are saved on this device only; no payment is collected.</div>
+ <section id="home">
+  <div class="section-head"><div><div class="eyebrow" style="color:#6a8b45">Discover</div><h2>Popular restaurants</h2></div></div>
+  <div id="restaurants" class="grid"><div class="muted">Loading restaurants…</div></div>
+  <div class="section-head"><div><div class="eyebrow" style="color:#6a8b45">Made fresh</div><h2 id="menuTitle">Choose your favourites</h2></div><input id="search" class="search" placeholder="Search food…" oninput="renderFoods()"></div>
+  <div id="foods" class="grid"></div>
+ </section>
+ <section id="account" class="hidden">
+  <div class="panel"><h2>Welcome to Food Express</h2><p class="muted">Create an account or sign in to save your profile.</p>
+   <label>Full name</label><input id="name" class="field" placeholder="Your full name">
+   <label>Mobile number</label><input id="phone" class="field" inputmode="tel" placeholder="10-digit mobile number">
+   <label>Email address</label><input id="email" class="field" type="email" placeholder="you@example.com">
+   <label>Password</label><input id="password" class="field" type="password" placeholder="Password">
+   <div class="actions"><button class="primary" onclick="signup()">Create account</button><button class="secondary" onclick="login()">Login</button><button class="secondary" onclick="logout()">Logout</button></div>
+   <p id="profile" class="muted">Not signed in.</p>
+  </div>
+ </section>
+ <section id="cart" class="hidden">
+  <div class="panel"><h2>Your cart 🛒</h2><div id="cartItems" class="empty">Your cart is empty. Add something tasty!</div><div class="rowline"><span>Subtotal</span><span class="total">₹<span id="total">0</span></span></div><p class="muted">Delivery charges, if any, are not included in this demo.</p><button class="primary" onclick="showCheckout()">Continue to checkout</button></div>
+  <div id="checkout" class="panel hidden"><h2>Delivery details</h2><label>Customer name</label><input id="orderName" class="field" placeholder="Name for delivery"><label>Mobile number</label><input id="orderPhone" class="field" inputmode="tel" placeholder="Contact number"><label>Delivery address</label><textarea id="orderAddress" class="field" rows="3" placeholder="House / street / area / city"></textarea><button class="primary" onclick="placeOrder()">Place demo order</button></div>
+ </section>
+ <section id="orders" class="hidden"><div class="panel"><h2>My orders</h2><div id="orderHistory" class="empty">No orders yet.</div></div></section>
+ <div class="footer">Food Express · Demo experience · Freshness at your fingertips</div>
+</main>
+<script>
+const SUPABASE_URL="https://yxxkaiuwfnzdjonauxde.supabase.co";
+const SUPABASE_KEY="sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,cart=[],foods=[];
+const demoRestaurants=[{name:"Royal Biryani House",description:"Aromatic biryani & Indian meals",icon:"🍛"},{name:"Burger Junction",description:"Juicy burgers & crispy sides",icon:"🍔"},{name:"Pizza Corner",description:"Oven-fresh cheesy pizzas",icon:"🍕"},{name:"Sweet Treats",description:"Desserts for every mood",icon:"🍰"}];
+const demoFoods=[{id:"demo1",name:"Chicken Biryani",description:"Fragrant rice with delicious spices",price:199,emoji:"🍛"},{id:"demo2",name:"Classic Burger",description:"Fresh bun, patty and house sauce",price:149,emoji:"🍔"},{id:"demo3",name:"Margherita Pizza",description:"Cheese, basil and tomato",price:229,emoji:"🍕"},{id:"demo4",name:"French Fries",description:"Golden and crispy",price:89,emoji:"🍟"},{id:"demo5",name:"Paneer Roll",description:"Soft wrap with spiced paneer",price:129,emoji:"🌯"},{id:"demo6",name:"Chocolate Cake",description:"Rich chocolate dessert",price:119,emoji:"🍰"}];
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function msg(t){const el=document.getElementById("message");el.textContent=t;el.classList.add("show");clearTimeout(window.msgTimer);window.msgTimer=setTimeout(()=>el.classList.remove("show"),3600);}
+function showSection(id,btn){["home","account","cart","orders"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="orders")renderOrders();}
+async function loadRestaurants(){const box=document.getElementById("restaurants");try{const {data,error}=await db.from("restaurants").select("*");if(error||!data?.length)throw error||new Error("empty");box.innerHTML=data.map((r,i)=>'<article class="restaurant"><div class="rest-icon">'+demoRestaurants[i%demoRestaurants.length].icon+'</div><div><h3>'+escapeHTML(r.name||"Restaurant")+'</h3><div class="muted">'+escapeHTML(r.description||r.address||"Local favourite")+'</div></div></article>').join("");}catch(e){box.innerHTML=demoRestaurants.map(r=>'<article class="restaurant"><div class="rest-icon">'+r.icon+'</div><div><h3>'+r.name+'</h3><div class="muted">'+r.description+'</div></div></article>').join("");}}
+async function loadFoods(){try{const {data,error}=await db.from("food_items").select("*");if(error||!data?.length)throw error||new Error("empty");foods=data.map(f=>({...f,emoji:emojiFor(f.name||f.title)}));}catch(e){foods=demoFoods;}renderFoods();}
+function emojiFor(n){const s=String(n||"").toLowerCase();if(s.includes("pizza"))return"🍕";if(s.includes("burger"))return"🍔";if(s.includes("biryani")||s.includes("rice"))return"🍛";if(s.includes("cake")||s.includes("sweet"))return"🍰";if(s.includes("fries"))return"🍟";if(s.includes("roll"))return"🌯";return"🍽️";}
+function renderFoods(){const q=(document.getElementById("search")?.value||"").toLowerCase();const list=foods.filter(f=>String(f.name||f.title||"").toLowerCase().includes(q));document.getElementById("foods").innerHTML=list.length?list.map((f,i)=>'<article class="food-card"><div class="food-visual">'+(f.emoji||"🍽️")+'</div><div class="food-body"><span class="pill">POPULAR PICK</span><h3>'+escapeHTML(f.name||f.title||"Food item")+'</h3><div class="muted">'+escapeHTML(f.description||"Made fresh for you")+'</div><div class="food-bottom"><span class="price">₹'+Number(f.price||0)+'</span><button class="add" onclick="addToCart(\''+escapeHTML(String(f.id))+'\')">Add +</button></div></div></article>').join(""):'<div class="empty">No food matched your search.</div>';}
+function addToCart(id){const f=foods.find(x=>String(x.id)===String(id));if(!f)return;const found=cart.find(x=>String(x.id)===String(id));if(found)found.qty++;else cart.push({...f,qty:1});updateCart();msg("Added to your cart!");}
+function changeQty(id,delta){const f=cart.find(x=>String(x.id)===String(id));if(!f)return;f.qty+=delta;if(f.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));updateCart();}
+function updateCart(){const count=cart.reduce((s,f)=>s+f.qty,0),sum=cart.reduce((s,f)=>s+Number(f.price||0)*f.qty,0);document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=sum.toLocaleString("en-IN");document.getElementById("cartItems").innerHTML=cart.length?cart.map(f=>'<div class="rowline"><div><b>'+escapeHTML(f.name||f.title)+'</b><div class="muted">₹'+Number(f.price||0)+' each</div></div><div class="qty"><button onclick="changeQty(\''+escapeHTML(String(f.id))+'\',-1)">−</button><b>'+f.qty+'</b><button onclick="changeQty(\''+escapeHTML(String(f.id))+'\',1)">+</button></div><button class="remove" onclick="changeQty(\''+escapeHTML(String(f.id))+'\',-'+f.qty+')">Remove</button></div>').join(""):'<div class="empty">Your cart is empty. Add something tasty!</div>'; }
+function showCheckout(){if(!cart.length){msg("Your cart is empty.");return;}if(!currentUser){msg("You can continue as a demo guest. Sign in is optional for this preview.");}document.getElementById("checkout").classList.remove("hidden");document.getElementById("orderName").value=document.getElementById("name").value||"";document.getElementById("orderPhone").value=document.getElementById("phone").value||"";document.getElementById("orderAddress").focus();}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.45);o.start();o.stop(c.currentTime+.45);setTimeout(()=>c.close(),600);}catch(e){}}
+async function placeOrder(){const name=document.getElementById("orderName").value.trim(),phone=document.getElementById("orderPhone").value.trim(),address=document.getElementById("orderAddress").value.trim();if(!name||!phone||!address){msg("Please enter name, mobile and delivery address.");return;}if(!cart.length){msg("Your cart is empty.");return;}const order={id:"FE"+Date.now().toString().slice(-8),name,phone,address,items:cart.map(f=>({name:f.name||f.title,price:Number(f.price||0),qty:f.qty})),total:cart.reduce((s,f)=>s+Number(f.price||0)*f.qty,0),createdAt:new Date().toISOString(),status:"Demo order received"};const history=JSON.parse(localStorage.getItem("foodExpressOrders")||"[]");history.unshift(order);localStorage.setItem("foodExpressOrders",JSON.stringify(history));beep();if("Notification"in window){if(Notification.permission==="granted")new Notification("Food Express",{body:"Order placed! Order ID: "+order.id,icon:"./icon.svg"});else if(Notification.permission==="default"){try{const p=await Notification.requestPermission();if(p==="granted")new Notification("Food Express",{body:"Order placed! Order ID: "+order.id,icon:"./icon.svg"});}catch(e){}}}document.getElementById("checkout").classList.add("hidden");cart=[];updateCart();renderOrders();showSection("orders");msg("Demo order placed! Confirmation saved on this device.");}
+function renderOrders(){const list=JSON.parse(localStorage.getItem("foodExpressOrders")||"[]");document.getElementById("orderHistory").innerHTML=list.length?list.map(o=>'<div class="order-ok" style="margin:12px 0"><b>Order #'+escapeHTML(o.id)+'</b><span class="pill" style="float:right">'+escapeHTML(o.status)+'</span><p class="muted">'+new Date(o.createdAt).toLocaleString()+'</p><p>'+o.items.map(i=>escapeHTML(i.name)+' × '+i.qty).join("<br>")+'</p><b>Total: ₹'+Number(o.total).toLocaleString("en-IN")+'</b><p class="muted">Delivery: '+escapeHTML(o.address)+'</p></div>').join(""):'<div class="empty">No orders yet. Your placed demo orders will appear here.</div>';}
+async function signup(){const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;if(!name||!phone||!email||!password){msg("Please fill all account details.");return;}const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});if(error){msg(error.message);return;}if(data.user){const {error:pe}=await db.from("profiles").upsert({id:data.user.id,full_name:name,phone});if(pe)msg("Account created, but profile save needs database permission: "+pe.message);else msg("Account created! Check email if confirmation is enabled.");} }
+async function login(){const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error){msg(error.message);return;}currentUser=data.user;await loadProfile();msg("Login successful!");}
+async function loadProfile(){if(!currentUser)return;const {data}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();document.getElementById("profile").textContent="Signed in: "+(data?.full_name||currentUser.email)+" · Mobile: "+(data?.phone||"not saved");}
+async function logout(){await db.auth.signOut();currentUser=null;document.getElementById("profile").textContent="Not signed in.";msg("Logged out.");}
+db.auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await loadProfile();}});
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+loadRestaurants();loadFoods();updateCart();renderOrders();
 </script>
 </body>
 </html>
