@@ -410,7 +410,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  async function ensureAuthClient(){
   const loaded=await waitForSupabase();
   if(!loaded)throw new Error("Login service could not load. Please check your internet connection and tap Sign in again.");
-  const db=getDb();
+  const db=window.getDb?.();
   if(!db?.auth?.signInWithPassword)throw new Error("Login service is unavailable. Please reload the app.");
   return db;
  }
