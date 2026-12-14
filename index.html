@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#10251d">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Discover nearby food favourites and order with Food Express."><title>Food Express | Premium food delivery</title>
-<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#281b1b;--green:#e23744;--lime:#ffd166;--orange:#ff8b45;--cream:#fffaf1;--muted:#718078;--line:#f0e4df}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -410,8 +410,12 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  async function ensureAuthClient(){
   const loaded=await waitForSupabase();
   if(!loaded)throw new Error("Login service could not load. Please check your internet connection and tap Sign in again.");
-  const db=window.getDb?.();
-  if(!db?.auth?.signInWithPassword)throw new Error("Login service is unavailable. Please reload the app.");
+  // The gate owns a dedicated client so it does not depend on another script's scope.
+  if(!window.foodExpressAuthClient){
+   window.foodExpressAuthClient=window.supabase.createClient("https://yxxkaiuwfnzdjonauxde.supabase.co","sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm");
+  }
+  const db=window.foodExpressAuthClient;
+  if(!db?.auth?.signInWithPassword)throw new Error("Login service could not initialize. Please try again.");
   return db;
  }
  function enterApp(){
@@ -431,13 +435,13 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
     if(password.length<6)throw new Error("Password must be at least 6 characters.");
     const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
     if(error)throw error;
-    if(data.session){window.setFoodExpressUser(data.user);enterApp();msg("Account created. Welcome to Food Express!");}
+    if(data.session){window.setFoodExpressUser?.(data.user);enterApp();msg("Account created. Welcome to Food Express!");}
     else gateMessage("Account created. Please verify your email, then return here and sign in.");
    }else{
     const {data,error}=await db.auth.signInWithPassword({email,password});
     if(error)throw error;
     window.setFoodExpressUser(data.user);enterApp();
-    try{await window.getDb().from("profiles").select("*").eq("id",data.user.id).maybeSingle();}catch(e){}
+    try{await db.from("profiles").select("*").eq("id",data.user.id).maybeSingle();}catch(e){}
     msg("Login successful. Welcome to Food Express!");
    }
   }catch(e){gateMessage(e?.message||"Unable to sign in. Please try again.");}
@@ -448,7 +452,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
   try{
    const db=await ensureAuthClient();const {data,error}=await db.auth.getSession();
    if(error)throw error;
-   if(data?.session){window.setFoodExpressUser(data.session.user);enterApp();try{await window.getDb().from("profiles").select("*").eq("id",data.session.user.id).maybeSingle();}catch(e){}}
+   if(data?.session){window.setFoodExpressUser?.(data.session.user);enterApp();try{await db.from("profiles").select("*").eq("id",data.session.user.id).maybeSingle();}catch(e){}}
   }catch(e){gateMessage(e?.message||"Please sign in to continue.");}
  }
  window.addEventListener("load",initGate);
