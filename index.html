@@ -286,7 +286,7 @@ const SUPABASE_URL="https://yxxkaiuwfnzdjonauxde.supabase.co";
 const SUPABASE_KEY="sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm";
 const fallbackDb={from:()=>({select:async()=>({data:[],error:null}),upsert:async()=>({error:new Error("Online account service unavailable")}),eq(){return this},maybeSingle:async()=>({data:null})}),auth:{getSession:async()=>({data:{session:null}}),signUp:async()=>({data:{user:null},error:new Error("Online account service unavailable")}),signInWithPassword:async()=>({data:{},error:new Error("Online account service unavailable")}),signOut:async()=>({})}};
 let supabaseClient=null;
-function getDb(){if(window.foodExpressAuthClient)return window.foodExpressAuthClient;if(!supabaseClient&&window.supabase?.createClient){try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.warn("Supabase unavailable",e);}}return supabaseClient||fallbackDb;} window.getDb=getDb; window.setFoodExpressUser=function(user){currentUser=user;}; window.getFoodExpressUser=function(){return currentUser;};
+function getDb(){if(window.foodExpressAuthClient)return window.foodExpressAuthClient;if(!supabaseClient&&window.supabase?.createClient){try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);window.foodExpressAuthClient=supabaseClient;}catch(e){console.warn("Supabase unavailable",e);}}return supabaseClient||fallbackDb;} window.getDb=getDb; window.setFoodExpressUser=function(user){currentUser=user;}; window.getFoodExpressUser=function(){return currentUser;};
 let currentUser=null,cart=[],foods=[];
 let deferredInstallPrompt=null;
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;document.getElementById("installAppBtn")?.classList.remove("hidden");});
@@ -382,7 +382,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  function drawRestaurants(){
   const box=$("restaurants");if(!box)return;
   if(box.querySelector(".restaurant"))return;
-  box.innerHTML=restaurants.map(r=>'<article class="restaurant premium-restaurant" role="button" tabindex="0" data-name="'+r[0]+'" onclick="openRestaurant(this.dataset.name)"><div class="restaurant-photo"><img src="'+restaurantPhoto(r[0])+'" alt="'+r[0]+'" loading="lazy"></div><div class="restaurant-info"><div class="restaurant-title-row"><h3>'+r[0]+'</h3><span class="rating-chip">★ '+r[3]+'</span></div><div class="muted">'+r[1]+'</div><div class="rest-meta">Delivery · '+r[4]+'</div><button class="explore-menu-btn" onclick="event.stopPropagation();openRestaurant(this.closest(\'[data-name]\').dataset.name)">Explore menu →</button></div></article>').join("");
+  box.innerHTML=restaurants.map(r=>'<article class="restaurant premium-restaurant" role="button" tabindex="0" data-name="'+r[0]+'" onclick="openRestaurant(this.dataset.name)"><div class="restaurant-photo"><img src="'+(typeof restaurantPhoto==="function"?restaurantPhoto(r[0]):"")+'" alt="'+r[0]+'" loading="lazy"></div><div class="restaurant-info"><div class="restaurant-title-row"><h3>'+r[0]+'</h3><span class="rating-chip">★ '+r[3]+'</span></div><div class="muted">'+r[1]+'</div><div class="rest-meta">Delivery · '+r[4]+'</div><button class="explore-menu-btn" onclick="event.stopPropagation();openRestaurant(this.closest(\'[data-name]\').dataset.name)">Explore menu →</button></div></article>').join("");
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",drawRestaurants);else drawRestaurants();
  setTimeout(drawRestaurants,900);
