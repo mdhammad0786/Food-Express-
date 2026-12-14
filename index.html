@@ -328,7 +328,7 @@ async function login(){const email=document.getElementById("email").value.trim()
 async function loadProfile(){if(!currentUser)return;let data=null;try{const result=await getDb().from("profiles").select("*").eq("id",currentUser.id).maybeSingle();data=result?.data||null;}catch(e){}const meta=currentUser.user_metadata||{};const name=data?.full_name||meta.full_name||"";const phone=data?.phone||meta.phone||"";if(name)document.getElementById("name").value=name;if(phone)document.getElementById("phone").value=phone;document.getElementById("email").value=currentUser.email||"";document.getElementById("profile").textContent="Signed in: "+(name||currentUser.email)+" · Mobile: "+(phone||"not saved");refreshProfileView();}
 async function logout(){await getDb().auth.signOut();currentUser=null;document.getElementById("password").value="";document.getElementById("profile").textContent="Not signed in.";refreshProfileView();msg("Logged out.");}
 getDb().auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await loadProfile();}});
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=12",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 document.addEventListener("click",event=>{if(event.target.closest("button,.restaurant"))soundFx(660);});
 loadRestaurants();loadFoods();updateCart();renderOrders();
 </script>
