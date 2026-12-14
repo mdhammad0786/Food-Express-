@@ -210,7 +210,7 @@ body{background:#f6f5f4;color:#201d22;font-family:Inter,Arial,sans-serif}
  </div>
 </div>
 <header class="top">
- <div class="topbar"><button class="menu-trigger" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="brand">🛵 Food <span>Express</span></div><button class="header-location" onclick="msg('Location selection will be connected in the live version.')">📍 Delhi⌄</button><button class="header-location" onclick="showSection('account')">👤 My Profile</button><button id="installAppBtn" class="header-location hidden" onclick="installApp()">⬇ Install</button></div>
+ <div class="topbar"><button class="menu-trigger" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="brand">Food <span>Express</span></div><button class="header-location" onclick="msg('Location selection will be connected in the live version.')">📍 Delhi⌄</button><button class="header-location" onclick="showSection('account')">👤 My Profile</button><button id="installAppBtn" class="header-location hidden" onclick="installApp()">⬇ Install</button></div>
  <div class="home-search"><span>⌕</span><input id="homeSearch" placeholder="Search for restaurants, food..." oninput="syncHomeSearch(this.value)"><span class="search-location">📍 Delhi</span></div><div class="hero"><div><div class="eyebrow">🔥 BIG SAVINGS! 🔥</div><h1>UP TO<br><span style="color:#ffe1a8">60% OFF</span></h1><p>Delicious food delivered fast. Discover today’s best deals.</p><button class="primary" onclick="document.getElementById('menuTitle').scrollIntoView({behavior:'smooth'})">Order Now&nbsp; →</button></div>
  <div class="hero-art"><div class="emoji">🍔🍟</div></div></div>
 </header>
@@ -449,6 +449,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
   });
   const heroImg=document.querySelector("#restaurantHero .detail-emoji img");if(heroImg)heroImg.style.borderRadius="12px";
  };
+ if(foods.length)window.renderFoods();
 })();
 </script>
 </body>
