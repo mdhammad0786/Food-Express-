@@ -234,5 +234,61 @@ if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.ser
 document.addEventListener("click",event=>{if(event.target.closest("button,.restaurant"))soundFx(660);});
 loadRestaurants();loadFoods();updateCart();renderOrders();
 </script>
+
+<script>
+/* Independent safety fallback: keeps the demo usable if the main app script fails. */
+(function(){
+ const restaurants=[
+  ["California Burrito","Burgers, wraps & loaded fries","🍔","4.3","25–30 min"],
+  ["Pizza Hut","Pizzas, sides & cheesy favourites","🍕","4.2","30–35 min"],
+  ["RR Dum Biryani","Dum biryani & kebab specials","🍛","4.4","30–40 min"],
+  ["Biryani Blues","Hyderabadi biryani favourites","🍲","4.2","25–35 min"],
+  ["Behrouz Biryani","Royal biryani meals","🥘","4.3","35–40 min"],
+  ["Biryani By Kilo","Handi-style biryani","🍱","4.1","40–45 min"],
+  ["Royal Biryani House","Aromatic biryani & Indian meals","🍛","4.0","30–40 min"],
+  ["Burger Junction","Juicy burgers & crispy sides","🍔","4.1","20–30 min"]
+ ];
+ const menus={
+  "California Burrito":[["Paneer Burrito Bowl",229,"🌯"],["Classic Veg Burrito",199,"🌯"],["Loaded Nachos",159,"🧀"]],
+  "Pizza Hut":[["Margherita Pizza",249,"🍕"],["Farmhouse Pizza",349,"🍕"],["Garlic Bread",129,"🥖"]],
+  "RR Dum Biryani":[["Hyderabadi Chicken Biryani",279,"🍛"],["Paneer Dum Biryani",229,"🍲"],["Chicken 65",189,"🍗"]],
+  "Biryani Blues":[["Hyderabadi Dum Biryani",269,"🍛"],["Paneer Biryani",219,"🍲"]],
+  "Behrouz Biryani":[["Royal Chicken Biryani",299,"🍛"],["Subz-E-Biryani",229,"🍱"]],
+  "Biryani By Kilo":[["Chicken Dum Biryani",299,"🍛"],["Veg Handi Biryani",239,"🍲"]],
+  "Royal Biryani House":[["Special Biryani",249,"🍛"],["Paneer Masala",199,"🥘"]],
+  "Burger Junction":[["Classic Veg Burger",149,"🍔"],["Cheese Burger",179,"🍔"],["French Fries",89,"🍟"]]
+ };
+ let fallbackCart=[];
+ const $=id=>document.getElementById(id);
+ window.showSection=window.showSection||function(id,btn){
+  ["home","restaurantDetail","account","cart","orders","settings"].forEach(k=>{const el=$(k);if(el)el.classList.toggle("hidden",k!==id);});
+  document.querySelectorAll(".bottom-item").forEach(x=>x.classList.remove("active"));
+  if(btn&&btn.classList)btn.classList.add("active");
+  if(id==="cart")drawCart();if(id==="orders")drawOrders();
+  window.scrollTo(0,0);
+ };
+ window.openDrawer=window.openDrawer||function(){$("sideDrawer")?.classList.add("open");$("drawerShade")?.classList.add("show");};
+ window.closeDrawer=window.closeDrawer||function(){$("sideDrawer")?.classList.remove("open");$("drawerShade")?.classList.remove("show");};
+ window.openRestaurant=window.openRestaurant||function(name){
+  const data=restaurants.find(x=>x[0]===name)||[];
+  $("restaurantHero").innerHTML='<div class="restaurant-detail-card"><div class="detail-emoji">'+(data[2]||"🍽️")+'</div><div><span class="pill">FOOD EXPRESS FEATURED</span><h1>'+name+'</h1><p>Fresh favourites · Sample menu</p></div></div>';
+  $("restaurantMenuTitle").textContent=name+" — Menu";
+  $("restaurantMenu").innerHTML=(menus[name]||[["Chef's Special",199,"🍽️"]]).map((m,i)=>'<article class="food-card"><div class="food-visual">'+m[2]+'</div><div class="food-body"><h3>'+m[0]+'</h3><div class="food-bottom"><b class="price">₹'+m[1]+'</b><button class="add" onclick="addFallbackCart(\''+name.replace(/'/g,"\\'")+'\','+i+')">ADD +</button></div></div></article>').join("");
+  window.showSection("restaurantDetail");
+ };
+ window.addFallbackCart=function(name,i){const m=(menus[name]||[])[i];if(!m)return;const key=name+"|"+m[0];const found=fallbackCart.find(x=>x.key===key);if(found)found.qty++;else fallbackCart.push({key,name:m[0],price:m[1],qty:1});drawCart();const c=$("cartCount");if(c)c.textContent=fallbackCart.reduce((a,x)=>a+x.qty,0);};
+ function drawCart(){if(!$("cartItems"))return;$("cartItems").innerHTML=fallbackCart.length?fallbackCart.map(x=>'<div class="rowline"><b>'+x.name+' × '+x.qty+'</b><strong>₹'+(x.price*x.qty)+'</strong></div>').join(""):'<div class="empty">Your cart is empty. Add something tasty!</div>';if($("total"))$("total").textContent=fallbackCart.reduce((a,x)=>a+x.price*x.qty,0);}
+ function drawOrders(){if($("orderHistory"))$("orderHistory").innerHTML='<div class="empty">Demo orders placed in this session will appear here.</div>';}
+ window.syncHomeSearch=window.syncHomeSearch||function(q){const v=String(q||"").toLowerCase();document.querySelectorAll("#restaurants .restaurant").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(v)?"":"none");};
+ window.addToCart=window.addToCart||function(id){const f=(window.foods||[]).find(x=>String(x.id)===String(id));if(f){fallbackCart.push({key:String(id),name:f.name,price:Number(f.price||0),qty:1});drawCart();}};
+ function drawRestaurants(){
+  const box=$("restaurants");if(!box)return;
+  if(box.querySelector(".restaurant"))return;
+  box.innerHTML=restaurants.map(r=>'<article class="restaurant premium-restaurant" role="button" tabindex="0" onclick="openRestaurant(\''+r[0].replace(/'/g,"\\'")+'\')"><div class="restaurant-photo"><span class="photo-fallback">'+r[2]+'</span></div><div class="restaurant-info"><div class="restaurant-title-row"><h3>'+r[0]+'</h3><span class="rating-chip">★ '+r[3]+'</span></div><div class="muted">'+r[1]+'</div><div class="rest-meta">🛵 '+r[4]+'</div><button class="explore-menu-btn" onclick="event.stopPropagation();openRestaurant(\''+r[0].replace(/'/g,"\\'")+'\')">Explore menu →</button></div></article>').join("");
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",drawRestaurants);else drawRestaurants();
+ setTimeout(drawRestaurants,900);
+})();
+</script>
 </body>
 </html>
