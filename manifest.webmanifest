@@ -1,0 +1,10 @@
+{
+  "name": "Food Express",
+  "short_name": "Food Express",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#10251d",
+  "description": "Food Express demo ordering app"
+}
