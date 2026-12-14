@@ -382,7 +382,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  function drawRestaurants(){
   const box=$("restaurants");if(!box)return;
   if(box.querySelector(".restaurant"))return;
-  box.innerHTML=restaurants.map(r=>'<article class="restaurant premium-restaurant" role="button" tabindex="0" onclick="openRestaurant(\\''+r[0].replace(/'/g,"\\\\'")+'\\')"><div class="restaurant-photo"><img src="'+restaurantPhoto(r[0])+'" alt="'+r[0]+'" loading="lazy"></div><div class="restaurant-info"><div class="restaurant-title-row"><h3>'+r[0]+'</h3><span class="rating-chip">★ '+r[3]+'</span></div><div class="muted">'+r[1]+'</div><div class="rest-meta">Delivery · '+r[4]+'</div><button class="explore-menu-btn" onclick="event.stopPropagation();openRestaurant(\\''+r[0].replace(/'/g,"\\\\'")+'\\')">Explore menu →</button></div></article>').join("");
+  box.innerHTML=restaurants.map(r=>'<article class="restaurant premium-restaurant" role="button" tabindex="0" data-name="'+r[0]+'" onclick="openRestaurant(this.dataset.name)"><div class="restaurant-photo"><img src="'+restaurantPhoto(r[0])+'" alt="'+r[0]+'" loading="lazy"></div><div class="restaurant-info"><div class="restaurant-title-row"><h3>'+r[0]+'</h3><span class="rating-chip">★ '+r[3]+'</span></div><div class="muted">'+r[1]+'</div><div class="rest-meta">Delivery · '+r[4]+'</div><button class="explore-menu-btn" onclick="event.stopPropagation();openRestaurant(this.closest(\'[data-name]\').dataset.name)">Explore menu →</button></div></article>').join("");
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",drawRestaurants);else drawRestaurants();
  setTimeout(drawRestaurants,900);
