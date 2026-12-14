@@ -5,6 +5,14 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffaf1",
-  "theme_color": "#10251d",
-  "description": "Food Express demo ordering app"
+  "theme_color": "#c72d3c",
+  "description": "Food Express demo ordering app",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
