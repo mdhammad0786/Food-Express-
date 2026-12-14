@@ -286,7 +286,7 @@ const SUPABASE_URL="https://yxxkaiuwfnzdjonauxde.supabase.co";
 const SUPABASE_KEY="sb_publishable_O2-6KaVxWOtbIMWHDl9duQ_OcY7mjkm";
 const fallbackDb={from:()=>({select:async()=>({data:[],error:null}),upsert:async()=>({error:new Error("Online account service unavailable")}),eq(){return this},maybeSingle:async()=>({data:null})}),auth:{getSession:async()=>({data:{session:null}}),signUp:async()=>({data:{user:null},error:new Error("Online account service unavailable")}),signInWithPassword:async()=>({data:{},error:new Error("Online account service unavailable")}),signOut:async()=>({})}};
 let supabaseClient=null;
-function getDb(){if(!supabaseClient&&window.supabase?.createClient){try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.warn("Supabase unavailable",e);}}return supabaseClient||fallbackDb;} window.getDb=getDb; window.setFoodExpressUser=function(user){currentUser=user;}; window.getFoodExpressUser=function(){return currentUser;};
+function getDb(){if(window.foodExpressAuthClient)return window.foodExpressAuthClient;if(!supabaseClient&&window.supabase?.createClient){try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.warn("Supabase unavailable",e);}}return supabaseClient||fallbackDb;} window.getDb=getDb; window.setFoodExpressUser=function(user){currentUser=user;}; window.getFoodExpressUser=function(){return currentUser;};
 let currentUser=null,cart=[],foods=[];
 let deferredInstallPrompt=null;
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;document.getElementById("installAppBtn")?.classList.remove("hidden");});
@@ -440,7 +440,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
    }else{
     const {data,error}=await db.auth.signInWithPassword({email,password});
     if(error)throw error;
-    window.setFoodExpressUser(data.user);enterApp();
+    window.setFoodExpressUser?.(data.user);enterApp();
     try{await db.from("profiles").select("*").eq("id",data.user.id).maybeSingle();}catch(e){}
     msg("Login successful. Welcome to Food Express!");
    }
@@ -458,7 +458,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  window.addEventListener("load",initGate);
  // Make authentication mandatory for cart, checkout and order placement.
  const originalLogout=window.logout;
- window.logout=async function(){if(originalLogout)await originalLogout();window.setFoodExpressUser(null);$("loginGate").classList.remove("hidden");setGateMode("login");$("gatePassword").value="";gateMessage("You have been signed out. Please sign in to continue.");};
+ window.logout=async function(){if(originalLogout)await originalLogout();window.setFoodExpressUser?.(null);$("loginGate").classList.remove("hidden");setGateMode("login");$("gatePassword").value="";gateMessage("You have been signed out. Please sign in to continue.");};
  const originalShowCheckout=window.showCheckout;
  window.showCheckout=function(){if(!window.getFoodExpressUser?.()){$("loginGate").classList.remove("hidden");gateMessage("Please sign in before checkout.");return;}return originalShowCheckout();};
  const originalPlaceOrder=window.placeOrder;
