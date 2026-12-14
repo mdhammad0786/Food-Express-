@@ -427,6 +427,8 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  }
  window.addEventListener("load",initGate);
  // Make authentication mandatory for cart, checkout and order placement.
+ const originalLogout=window.logout;
+ window.logout=async function(){if(originalLogout)await originalLogout();currentUser=null;$("loginGate").classList.remove("hidden");setGateMode("login");$("gatePassword").value="";gateMessage("You have been signed out. Please sign in to continue.");};
  const originalShowCheckout=window.showCheckout;
  window.showCheckout=function(){if(!currentUser){$("loginGate").classList.remove("hidden");gateMessage("Please sign in before checkout.");return;}return originalShowCheckout();};
  const originalPlaceOrder=window.placeOrder;
@@ -434,7 +436,7 @@ loadRestaurants();loadFoods();updateCart();renderOrders();
  // Use real dish photography instead of emoji placeholders in the food feed.
  window.renderFoods=function(){
   const q=($("search")?.value||"").toLowerCase();
-  const list=(window.foods||[]).filter(f=>String(f.name||f.title||"").toLowerCase().includes(q));
+  const list=foods.filter(f=>String(f.name||f.title||"").toLowerCase().includes(q));
   $("foods").innerHTML=list.length?list.map(f=>'<article class="food-card"><div class="food-visual"><img src="'+foodPhoto(f.name||f.title)+'" alt="'+escapeHTML(f.name||f.title)+'" loading="lazy" onerror="this.style.display=\'none\'"></div><div class="food-body"><span class="pill">POPULAR PICK</span><h3>'+escapeHTML(f.name||f.title||"Food item")+'</h3><div class="muted">'+escapeHTML(f.description||"Freshly prepared favourite")+'</div><div class="food-bottom"><span class="price">₹'+Number(f.price||0)+'</span><button class="add" onclick="addToCart(\''+escapeHTML(String(f.id))+'\')">ADD +</button></div></div></article>').join(""):'<div class="empty">No food matched your search.</div>';
  };
  // Replace emoji fallback with a photo-led, clean menu layout.
